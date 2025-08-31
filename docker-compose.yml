@@ -1,0 +1,17 @@
+services:
+  ml-training:
+    build: .
+    container_name: ml-training
+    volumes:
+      - ./mlruns:/app/mlruns
+
+  inference-server:
+    build: .
+    container_name: inference-server
+    command: mlflow models serve -m runs:/2109a12244ad4d5bb965c33df00fab3b/rf_apples -p 5000 --host 0.0.0.0 --env-manager local
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./mlruns:/app/mlruns
+    depends_on:
+      - ml-training
